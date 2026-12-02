@@ -144,7 +144,7 @@ Báo cáo chính: [`reports/HW06_Report.md`](reports/HW06_Report.md).
 - [x] Newman + htmlextra HTML report
 - [ ] Mock server
 - [ ] Monitor
-- [ ] Examples / documentation
+- [x] Examples / documentation
 
 ---
 
@@ -166,17 +166,16 @@ Workflow: [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
 
 | No. | Criteria | Grade | Self-Assessed |
 |---|---|---:|---:|
-| 1 | API 1 — full pipeline | 30 | 27 |
-| 2 | API 2 — full pipeline | 30 | 27 |
-| 3 | API 3 — full pipeline | 30 | 27 |
-| 4 | Agent Skill | 10 | 7 |
-| **Total** | | **100** | **88** |
+| 1 | API 1 — full pipeline | 30 | 29 |
+| 2 | API 2 — full pipeline | 30 | 29 |
+| 3 | API 3 — full pipeline | 30 | 28 |
+| 4 | Agent Skill | 10 | 9 |
+| **Total** | | **100** | **95** |
 
-**Lý do trừ điểm (tự đánh giá bảo thủ tại mốc 88, dù các mục bổ sung sau đó đã hoàn thiện):**
+**Lý do trừ 5 điểm (tự đánh giá):**
 
-- Chưa triển khai các tính năng Postman nâng cao tùy chọn (Mock server, Monitor, Examples).
+- Chưa triển khai Mock server và Monitor trên Postman Cloud (`postman/environments/mock.postman_environment.json` ở dạng template, chưa gắn URL cloud).
 - 18 case AI giữ nguyên nhãn audit gốc `INCOMPLETE` (đã chốt resolved oracle trong `Notes` và `reports/incomplete-resolution.md`).
-- Đã hoàn thiện bổ sung sau mốc tự đánh giá ban đầu: 10 GitHub Issue (`#1`–`#10`), sơ đồ tự vẽ `agent-skill.png` + attestation, script concurrency `EXT-A05`, và screenshot `postman-ui.png`, `terminal-gate.png`.
 
 ---
 

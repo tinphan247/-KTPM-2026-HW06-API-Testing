@@ -2,7 +2,7 @@
 
 **Sinh viên:** 23120372 — Phan Trung Tín  
 **Cập nhật:** 2026-12-02  
-**Self-assessed grade:** 88 → `23120372_HW06_AI_API_088.zip`
+**Self-assessed grade:** 95 → `23120372_HW06_AI_API_095.zip`
 
 ## Đã hoàn thành
 
@@ -29,7 +29,7 @@
 | Excel test cases | ✅ | `testcases/HW06_TestCases.xlsx` |
 | README self-assessment | ✅ | `README.md` mục 7 |
 | Git commit log | ✅ | `reports/git-log.txt` |
-| Zip đúng tên | ✅ | `dist/23120372_HW06_AI_API_088.zip` |
+| Zip đúng tên | ✅ | `dist/23120372_HW06_AI_API_095.zip` |
 
 ## Còn lại (sinh viên tự làm)
 

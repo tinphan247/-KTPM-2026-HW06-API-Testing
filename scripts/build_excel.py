@@ -336,7 +336,7 @@ def main() -> None:
         ("htmlextra", "Yes"),
         ("Mock server", "No"),
         ("Monitor", "No"),
-        ("Examples/Documentation", "No"),
+        ("Examples/Documentation", "Yes"),
     ]:
         evidence = (
             "newman/newman-data-driven-login.json"
