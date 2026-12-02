@@ -162,7 +162,13 @@ Workflow `.github/workflows/api-tests.yml`:
 5. `workflow_dispatch mode=full-strict` — red run có chủ đích.
 6. Verify `X-Student-Id`, upload artifact.
 
-Hai link run + screenshot: điền trong `reports/ci-report.md`.
+Green run thực tế:
+https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46848898532
+(`success`, commit `e8f5e7d`).
+
+Red run: workflow `.github/workflows/ci-red-demo.yml` trên branch `ci-red-demo`
+(chạy full suite strict, không `continue-on-error`). Link + screenshot:
+`reports/ci-report.md`.
 
 ---
 

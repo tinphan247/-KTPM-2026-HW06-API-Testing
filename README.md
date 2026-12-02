@@ -156,7 +156,9 @@ Workflow: [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
 - Full suite: bám spec, chứa known bugs; mặc định `continue-on-error`.
 - `workflow_dispatch` với `mode=full-strict`: **red run có chủ đích**.
 - SUT được pin đúng commit; artifact gồm Newman report + header audit.
-- Link 2 run và screenshot: điền trong [`reports/ci-report.md`](reports/ci-report.md).
+- Green run: [Actions run 46848898532](https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46848898532) — `success`.
+- Red run: workflow `ci-red-demo.yml` trên branch `ci-red-demo`.
+- Chi tiết + screenshot: [`reports/ci-report.md`](reports/ci-report.md).
 
 ---
 

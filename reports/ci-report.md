@@ -29,19 +29,26 @@ checkout repo
 
 - Trigger: push lên `main` **hoặc** `workflow_dispatch` với `mode = gate`.
 - Kỳ vọng: job xanh; gate 6 request / 14 assertion pass.
+- Kết quả thực tế: **success**.
 - Ghi lại:
-  - Run URL: `<điền>`
-  - Commit: `<điền short SHA>`
-  - Screenshot: `evidence/screenshots/ci-green.png`
-  - Artifact: `newman-reports-<run_id>`
+  - Run URL: https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46848898532
+  - Run ID: `46848898532`
+  - Commit: `e8f5e7d`
+  - Screenshot: `evidence/screenshots/ci-green.png` (sinh viên chụp)
+  - Artifact: `newman-reports-46848898532`
 
 ### Run B — Intentional failing (red)
 
-- Trigger: `workflow_dispatch` với `mode = full-strict`.
-- Kỳ vọng: job đỏ tại bước `Run full API suite (strict, intentional failure)`;
+Có hai cách tạo red run:
+
+1. `workflow_dispatch` trên workflow chính với `mode = full-strict`.
+2. Push branch dùng-một-lần `ci-red-demo`; workflow
+   `.github/workflows/ci-red-demo.yml` chạy full suite **không** `continue-on-error`.
+
+- Kỳ vọng: job đỏ tại bước `Run full API suite (strict)`;
   10 request fail tương ứng 10 bug.
 - Ghi lại:
-  - Run URL: `<điền>`
+  - Run URL: `<điền sau khi push branch ci-red-demo>`
   - Commit: `<điền short SHA>`
   - Screenshot: `evidence/screenshots/ci-red.png`
   - Log đoạn fail: dán 11 assertion fail.

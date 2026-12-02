@@ -1,0 +1,67 @@
+name: CI Red Demo (intentional failure)
+
+# This workflow exists only to produce the required "intentional failing run".
+# It runs the spec-level full suite without continue-on-error on the disposable
+# branch `ci-red-demo`. It is not part of the normal gate pipeline.
+
+on:
+  push:
+    branches:
+      - ci-red-demo
+  workflow_dispatch:
+
+env:
+  STUDENT_ID: "23120372"
+  BASE_URL: "http://localhost:3000"
+  SUT_COMMIT: "85af3ba875c88283615e22cb108f13e2fccaf0e9"
+
+jobs:
+  strict-full-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Clone SUT at pinned commit
+        run: |
+          git clone https://github.com/ttbhanh/eshop-sut.git eshop-sut
+          git -C eshop-sut checkout "$SUT_COMMIT"
+
+      - name: Install backend dependencies
+        run: npm ci --prefix eshop-sut/backend
+
+      - name: Initialize database
+        run: node scripts/init-db.js
+
+      - name: Start backend
+        run: |
+          nohup node eshop-sut/backend/server.js > server.log 2>&1 &
+          npx wait-on http://localhost:3000/api/products --timeout 60000
+
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      # No continue-on-error: the 10 known bugs make this step fail on purpose.
+      - name: Run full API suite (strict)
+        run: |
+          newman run postman/EShop_HW06.postman_collection.json \
+            -e postman/environments/ci.postman_environment.json \
+            --env-var baseUrl="$BASE_URL" \
+            --env-var studentId="$STUDENT_ID" \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export newman/newman-full.json \
+            --reporter-htmlextra-export newman/newman-full.html
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: red-run-evidence-${{ github.run_id }}
+          path: |
+            newman/
+            server.log
