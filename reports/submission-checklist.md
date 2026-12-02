@@ -37,8 +37,8 @@
 |---|---|
 | Tạo 10 GitHub Issue thật | ✅ Issues #1–#10 trên repo GitHub; đã điền link vào sheet Bugs |
 | Sơ đồ Agent Skill tự vẽ | ✅ `agent-skill/diagrams/agent-skill.png` + `agent-skill-attestation.md` |
-| Screenshot Postman UI | Mở collection, chụp header `X-Student-Id` |
-| Screenshot terminal gate/full | Có thể dùng lại Newman HTML nếu giảng viên chấp nhận |
+| Screenshot Postman UI | ✅ `evidence/screenshots/postman-ui.png` (hiển thị header `X-Student-Id`) |
+| Screenshot terminal gate/full | ✅ `evidence/screenshots/terminal-gate.png` + Newman HTML (`newman-gate.jpg`, `newman-full.jpg`) |
 | Hoàn thiện 18 case INCOMPLETE | Đã chốt resolved oracle trong `Notes` + `reports/incomplete-resolution.md` (giữ nguyên nhãn audit gốc `INCOMPLETE`) |
 | Script concurrency EXT-A05 | ✅ `scripts/probe_ext_a05.py` + `evidence/ext-a05-concurrency.md` |
 

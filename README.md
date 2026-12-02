@@ -172,13 +172,11 @@ Workflow: [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
 | 4 | Agent Skill | 10 | 7 |
 | **Total** | | **100** | **88** |
 
-**Lý do trừ điểm (tự đánh giá):**
+**Lý do trừ điểm (tự đánh giá bảo thủ tại mốc 88, dù các mục bổ sung sau đó đã hoàn thiện):**
 
-- Bug issue GitHub chưa tạo, mới có draft (10 issue).
-- Agent Skill diagram chưa vẽ tay.
-- Chưa có screenshot Postman UI / terminal; mới có Newman HTML + CI.
-- 18 case AI ở trạng thái INCOMPLETE, chưa hoàn thiện oracle.
-- Concurrency (EXT-A05) chưa có script tự động.
+- Chưa triển khai các tính năng Postman nâng cao tùy chọn (Mock server, Monitor, Examples).
+- 18 case AI giữ nguyên nhãn audit gốc `INCOMPLETE` (đã chốt resolved oracle trong `Notes` và `reports/incomplete-resolution.md`).
+- Đã hoàn thiện bổ sung sau mốc tự đánh giá ban đầu: 10 GitHub Issue (`#1`–`#10`), sơ đồ tự vẽ `agent-skill.png` + attestation, script concurrency `EXT-A05`, và screenshot `postman-ui.png`, `terminal-gate.png`.
 
 ---
 

@@ -102,8 +102,8 @@ python scripts/build_header_evidence.py
 - [x] Newman HTML report full — `newman-full.jpg` (33 request, 11 failed).
 - [x] GitHub Actions run xanh — `ci-green.jpg`.
 - [x] GitHub Actions run đỏ có chủ đích — `ci-red.jpg`.
-- [ ] Postman collection mở trong app, thấy header `X-Student-Id`.
-- [ ] Terminal gate/full run.
+- [x] Postman collection mở trong app, thấy header `X-Student-Id` — `postman-ui.png`.
+- [x] Terminal gate run — `terminal-gate.png`.
 
 ## 7. Probe bổ sung (ngoài Newman)
 
