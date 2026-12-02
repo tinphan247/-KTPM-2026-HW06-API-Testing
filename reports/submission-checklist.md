@@ -35,12 +35,12 @@
 
 | Hạng mục | Ghi chú |
 |---|---|
-| Tạo 10 GitHub Issue thật | Copy từ `reports/github-issues.md`; dán link vào sheet Bugs |
-| Sơ đồ Agent Skill tự vẽ | Theo `agent-skill/diagrams/README.md`; điền `agent-skill-attestation.md` |
+| Tạo 10 GitHub Issue thật | ✅ Issues #1–#10 trên repo GitHub; đã điền link vào sheet Bugs |
+| Sơ đồ Agent Skill tự vẽ | ✅ `agent-skill/diagrams/agent-skill.png` + `agent-skill-attestation.md` |
 | Screenshot Postman UI | Mở collection, chụp header `X-Student-Id` |
 | Screenshot terminal gate/full | Có thể dùng lại Newman HTML nếu giảng viên chấp nhận |
-| Hoàn thiện 18 case INCOMPLETE | Chốt oracle với spec/giảng viên |
-| Script concurrency EXT-A05 | Tùy chọn, không bắt buộc |
+| Hoàn thiện 18 case INCOMPLETE | Đã chốt resolved oracle trong `Notes` + `reports/incomplete-resolution.md` (giữ nguyên nhãn audit gốc `INCOMPLETE`) |
+| Script concurrency EXT-A05 | ✅ `scripts/probe_ext_a05.py` + `evidence/ext-a05-concurrency.md` |
 
 ## Lưu ý khi nộp
 

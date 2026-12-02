@@ -20,6 +20,7 @@ database.sqlite
 
 # Submission archives
 dist/
+*.zip
 
 # Editor / OS
 .DS_Store

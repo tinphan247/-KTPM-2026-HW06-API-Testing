@@ -26,7 +26,7 @@ EXCLUDE_DIRS = {
     ".idea",
     "dist",
 }
-EXCLUDE_SUFFIXES = {".sqlite", ".log", ".pyc"}
+EXCLUDE_SUFFIXES = {".sqlite", ".log", ".pyc", ".zip"}
 EXCLUDE_NAMES = {"2026.HW06.API Testing_En.pdf", ".DS_Store", "Thumbs.db"}
 
 

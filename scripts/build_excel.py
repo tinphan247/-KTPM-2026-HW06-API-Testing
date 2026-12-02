@@ -240,17 +240,18 @@ def main() -> None:
         "Status",
     ]
     bugs.append(bug_cols)
+    issue_base = "https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/issues"
     for bug in [
-        ("BUG-01", "Login leaks password and reset_token", "POST /api/login", "SEC-01", "Critical", "", "newman/newman-full.html#K01", "Open"),
-        ("BUG-02", "Checkout accepts negative total_amount", "POST /api/checkout", "FR-08", "High", "", "newman/newman-full.html#C03", "Open"),
-        ("BUG-03", "Checkout accepts empty cart", "POST /api/checkout", "FR-08", "High", "", "newman/newman-full.html#C04", "Open"),
-        ("BUG-04", "Server trusts client total_amount", "POST /api/checkout", "FR-08", "Critical", "", "newman/newman-full.html#C05b", "Open"),
-        ("BUG-05", "Cart not cleared after checkout", "POST /api/checkout", "FR-08", "Medium", "", "newman/newman-full.html#C06", "Open"),
-        ("BUG-06", "Admin API has no role check", "PUT /api/admin/orders/:id/status", "SEC-03", "Critical", "", "newman/newman-full.html#A01", "Open"),
-        ("BUG-07", "canceled -> delivered allowed", "PUT /api/admin/orders/:id/status", "FR-10", "High", "", "newman/newman-full.html#A02", "Open"),
-        ("BUG-08", "Role escalation via PUT /api/users/me", "PUT /api/users/me", "SEC-06/SEC-03", "Critical", "", "newman/newman-full.html#S01b", "Open"),
-        ("BUG-09", "IDOR on GET /api/orders/:id", "GET /api/orders/:id", "SEC-02", "High", "", "newman/newman-full.html#S04", "Open"),
-        ("BUG-10", "Login lockout threshold/counter/duration wrong", "POST /api/login", "FR-02", "High", "", "reports/Bug_Report.md#bug-10", "Open"),
+        ("BUG-01", "Login leaks password and reset_token", "POST /api/login", "SEC-01", "Critical", f"{issue_base}/1", "newman/newman-full.html#K01", "Open"),
+        ("BUG-02", "Checkout accepts negative total_amount", "POST /api/checkout", "FR-08", "High", f"{issue_base}/2", "newman/newman-full.html#C03", "Open"),
+        ("BUG-03", "Checkout accepts empty cart", "POST /api/checkout", "FR-08", "High", f"{issue_base}/3", "newman/newman-full.html#C04", "Open"),
+        ("BUG-04", "Server trusts client total_amount", "POST /api/checkout", "FR-08", "Critical", f"{issue_base}/4", "newman/newman-full.html#C05b", "Open"),
+        ("BUG-05", "Cart not cleared after checkout", "POST /api/checkout", "FR-08", "Medium", f"{issue_base}/5", "newman/newman-full.html#C06", "Open"),
+        ("BUG-06", "Admin API has no role check", "PUT /api/admin/orders/:id/status", "SEC-03", "Critical", f"{issue_base}/6", "newman/newman-full.html#A01", "Open"),
+        ("BUG-07", "canceled -> delivered allowed", "PUT /api/admin/orders/:id/status", "FR-10", "High", f"{issue_base}/7", "newman/newman-full.html#A02", "Open"),
+        ("BUG-08", "Role escalation via PUT /api/users/me", "PUT /api/users/me", "SEC-06/SEC-03", "Critical", f"{issue_base}/8", "newman/newman-full.html#S01b", "Open"),
+        ("BUG-09", "IDOR on GET /api/orders/:id", "GET /api/orders/:id", "SEC-02", "High", f"{issue_base}/9", "newman/newman-full.html#S04", "Open"),
+        ("BUG-10", "Login lockout threshold/counter/duration wrong", "POST /api/login", "FR-02", "High", f"{issue_base}/10", "reports/Bug_Report.md#bug-10", "Open"),
     ]:
         bugs.append(list(bug))
     style_sheet(bugs, bug_cols, {"Title": 48, "Issue link": 40, "Screenshot": 36})
