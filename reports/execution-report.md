@@ -111,7 +111,7 @@ python scripts/build_header_evidence.py
 |---|---|---|---|
 | EXT-L04 | Login `TEST@ESHOP.COM` | `401` | Email so khớp phân biệt hoa/thường |
 | EXT-A04 | `PUT /api/admin/orders/999999/status` | `404 Order not found` | Error handling đúng |
-| EXT-A05 | Hai admin đổi trạng thái đồng thời | Cần script riêng | Để lại làm việc tiếp theo |
+| EXT-A05 | Hai admin đổi trạng thái đồng thời (`scripts/probe_ext_a05.py`) | Cả 2 worker đều trả `200` (`evidence/ext-a05-concurrency.md`) | Phát hiện TOCTOU race condition |
 | BUG-10 | 3 lần sai liên tiếp + đọc DB | Khóa sau lần 2, 180s, counter +2 | Đã xác minh |
 
 Ghi chú môi trường: tài khoản admin seed dùng mật khẩu `Admin123!` (theo `README.md`);

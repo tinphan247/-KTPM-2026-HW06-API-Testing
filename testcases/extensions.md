@@ -32,7 +32,7 @@ collection hay chỉ chạy bằng probe.
 | EXT-A02 | `canceled → delivered` | 400 | Trạng thái cuối; AI có bảng transition nhưng thiếu case thực thi | `30_Admin / A02` |
 | EXT-A03 | Chuỗi leo thang: sửa `role` → login lại → gọi admin | Role vẫn `user`; admin API 403 | Kết hợp SEC-06 + SEC-03; AI tách rời hai lỗi | `40_Security / S01b`, `S03` |
 | EXT-A04 | Order id không tồn tại | 404 | Kiểm tra error handling, tránh 500 | Probe |
-| EXT-A05 | Hai admin đổi trạng thái đồng thời | 200 một lần, lần sau 400 | Kiểm tra race condition/state consistency | Probe thủ công |
+| EXT-A05 | Hai admin đổi trạng thái đồng thời | 200 một lần, lần sau 400 | Kiểm tra race condition/state consistency | `scripts/probe_ext_a05.py` (`evidence/ext-a05-concurrency.md`: 2x 200 TOCTOU race) |
 
 ## Tổng hợp
 
