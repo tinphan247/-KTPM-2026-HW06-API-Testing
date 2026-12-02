@@ -1,0 +1,13 @@
+caseId,fromState,toState,fixtureKey,expectedStatus
+C-ORDER-001,pending,confirmed,orderPendingId,200
+C-ORDER-002,pending,canceled,orderPendingId,200
+C-ORDER-010,pending,shipping,orderPendingId,400
+C-ORDER-011,pending,delivered,orderPendingId,400
+C-ORDER-012,confirmed,shipping,orderConfirmedId,200
+C-ORDER-013,confirmed,canceled,orderConfirmedId,200
+C-ORDER-014,confirmed,pending,orderConfirmedId,400
+C-ORDER-015,confirmed,delivered,orderConfirmedId,400
+C-ORDER-016,shipping,delivered,orderShippingId,200
+C-ORDER-017,shipping,canceled,orderShippingId,400
+C-ORDER-018,delivered,canceled,orderDeliveredId,400
+C-ORDER-019,canceled,delivered,orderCanceledId,400

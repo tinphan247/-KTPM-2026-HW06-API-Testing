@@ -1,0 +1,77 @@
+# CI/CD Report — GitHub Actions
+
+**Workflow:** `.github/workflows/api-tests.yml`  
+**Repo:** `https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing`  
+**SUT pin:** `85af3ba875c88283615e22cb108f13e2fccaf0e9`
+
+> Sinh viên điền link run và dán screenshot sau khi push. Không tự bịa link.
+
+## 1. Thiết kế pipeline
+
+```text
+checkout repo
+  → setup Node 20
+  → clone SUT + checkout commit pin
+  → npm ci backend
+  → init DB (scripts/init-db.js)
+  → start server + wait-on /api/products
+  → install newman + htmlextra
+  → [GREEN] newman --folder 00_Gate            (bắt buộc pass)
+  → [GREEN] newman full (continue-on-error)    (ghi nhận bug, không chặn job)
+  → [RED]   newman full strict (dispatch only) (fail có chủ đích)
+  → verify X-Student-Id
+  → upload newman/, evidence/, server.log
+```
+
+## 2. Hai lần chạy bắt buộc
+
+### Run A — All-pass (green)
+
+- Trigger: push lên `main` **hoặc** `workflow_dispatch` với `mode = gate`.
+- Kỳ vọng: job xanh; gate 6 request / 14 assertion pass.
+- Ghi lại:
+  - Run URL: `<điền>`
+  - Commit: `<điền short SHA>`
+  - Screenshot: `evidence/screenshots/ci-green.png`
+  - Artifact: `newman-reports-<run_id>`
+
+### Run B — Intentional failing (red)
+
+- Trigger: `workflow_dispatch` với `mode = full-strict`.
+- Kỳ vọng: job đỏ tại bước `Run full API suite (strict, intentional failure)`;
+  10 request fail tương ứng 10 bug.
+- Ghi lại:
+  - Run URL: `<điền>`
+  - Commit: `<điền short SHA>`
+  - Screenshot: `evidence/screenshots/ci-red.png`
+  - Log đoạn fail: dán 11 assertion fail.
+
+## 3. Vì sao không để full suite chặn mọi push
+
+- Full suite chứa assertion theo đặc tả; SUT cố tình có bug.
+- Nếu chặn mọi push, pipeline đỏ vĩnh viễn và không còn giá trị tín hiệu.
+- Gate tách riêng để phát hiện lỗi hạ tầng (server không lên, seed sai, thiếu header).
+- Full strict chỉ chạy khi được yêu cầu, phục vụ bằng chứng "red run".
+
+## 4. Checklist
+
+- [ ] Push repo lên GitHub.
+- [ ] Bật Actions, chạy Run A, chụp màn hình xanh.
+- [ ] Chạy Run B (`mode = full-strict`), chụp màn hình đỏ.
+- [ ] Tải artifact, đối chiếu `newman-full.html`.
+- [ ] Dán 2 link run vào báo cáo chính và README.
+- [ ] Commit message ghi rõ `ci: green run` và `ci: intentional red run`.
+
+## 5. Lệnh local tương đương
+
+```bash
+# Green
+newman run postman/EShop_HW06.postman_collection.json --folder "00_Gate" \
+  -e postman/environments/local.postman_environment.json \
+  --env-var baseUrl=http://localhost:3000 --env-var studentId=23120372
+
+# Red
+newman run postman/EShop_HW06.postman_collection.json \
+  -e postman/environments/local.postman_environment.json \
+  --env-var baseUrl=http://localhost:3000 --env-var studentId=23120372
+```

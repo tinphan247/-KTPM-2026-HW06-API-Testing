@@ -1,0 +1,5 @@
+caseId,email,password,expectedStatus,expectedError
+A-LOGIN-001,test@eshop.com,Test1234!,200,
+A-LOGIN-010,nobody@eshop.test,WrongPassword123!,401,Invalid email or password
+A-LOGIN-011,not-an-email,Test1234!,401,Invalid email or password
+A-LOGIN-012,,Test1234!,401,Invalid email or password

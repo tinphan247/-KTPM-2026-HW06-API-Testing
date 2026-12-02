@@ -1,0 +1,5 @@
+caseId,totalAmount,shippingAddress,expectedStatus
+B-CHECKOUT-001,100000,123 Le Loi Q1 HCM,200
+B-CHECKOUT-010,0,123 Le Loi Q1 HCM,400
+B-CHECKOUT-011,-1000,123 Le Loi Q1 HCM,400
+B-CHECKOUT-012,abc,123 Le Loi Q1 HCM,400

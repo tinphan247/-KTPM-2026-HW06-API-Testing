@@ -1,0 +1,107 @@
+name: EShop API Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "gate = all-pass run; full-strict = intentional failing run"
+        type: choice
+        default: gate
+        options:
+          - gate
+          - full-strict
+
+env:
+  STUDENT_ID: "23120372"
+  BASE_URL: "http://localhost:3000"
+  SUT_COMMIT: "85af3ba875c88283615e22cb108f13e2fccaf0e9"
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout test repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Clone SUT at pinned commit
+        run: |
+          git clone https://github.com/ttbhanh/eshop-sut.git eshop-sut
+          git -C eshop-sut checkout "$SUT_COMMIT"
+
+      - name: Install backend dependencies
+        run: npm ci --prefix eshop-sut/backend
+
+      - name: Initialize database
+        run: node scripts/init-db.js
+
+      - name: Start backend
+        run: |
+          nohup node eshop-sut/backend/server.js > server.log 2>&1 &
+          npx wait-on http://localhost:3000/api/products --timeout 60000
+
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      # GREEN RUN: the gate suite must pass on every push / PR / dispatch.
+      - name: Run API gate (must pass)
+        run: |
+          newman run postman/EShop_HW06.postman_collection.json \
+            --folder "00_Gate" \
+            -e postman/environments/ci.postman_environment.json \
+            --env-var baseUrl="$BASE_URL" \
+            --env-var studentId="$STUDENT_ID" \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export newman/newman-gate.json \
+            --reporter-htmlextra-export newman/newman-gate.html
+
+      # DEFAULT RUN: full suite documents known bugs without failing the job.
+      - name: Run full API suite (non-blocking)
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'full-strict'
+        continue-on-error: true
+        run: |
+          newman run postman/EShop_HW06.postman_collection.json \
+            -e postman/environments/ci.postman_environment.json \
+            --env-var baseUrl="$BASE_URL" \
+            --env-var studentId="$STUDENT_ID" \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export newman/newman-full.json \
+            --reporter-htmlextra-export newman/newman-full.html
+
+      # RED RUN: manual dispatch with mode=full-strict. No continue-on-error,
+      # so the job fails and the failing assertions are the evidence.
+      - name: Run full API suite (strict, intentional failure)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full-strict'
+        run: |
+          newman run postman/EShop_HW06.postman_collection.json \
+            -e postman/environments/ci.postman_environment.json \
+            --env-var baseUrl="$BASE_URL" \
+            --env-var studentId="$STUDENT_ID" \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export newman/newman-full.json \
+            --reporter-htmlextra-export newman/newman-full.html
+
+      - name: Verify X-Student-Id header
+        if: always()
+        run: |
+          python3 scripts/build_header_evidence.py | tee header-audit.txt
+          grep -q "Missing X-Student-Id: 0" header-audit.txt
+
+      - name: Upload Newman reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-reports-${{ github.run_id }}
+          path: |
+            newman/
+            evidence/
+            reports/newman-failures.md
+            server.log

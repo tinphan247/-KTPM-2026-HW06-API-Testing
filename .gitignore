@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Local SUT checkout / vendor code
+eshop-sut/
+vendor/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Local database and logs
+backend/database.sqlite
+database.sqlite
+*.log
+
+# Submission archives
+dist/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Course material (do not redistribute)
+2026.HW06.API Testing_En.pdf

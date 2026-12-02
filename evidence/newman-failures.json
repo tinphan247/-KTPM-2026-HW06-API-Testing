@@ -1,0 +1,160 @@
+{
+  "total_requests": 33,
+  "missing_x_student_id": [],
+  "failures": [
+    {
+      "request": "C03 Checkout negative total",
+      "method": "POST",
+      "url": "http://localhost:3000/api/checkout",
+      "x_student_id": "23120372",
+      "request_body": "{\n  \"total_amount\": -1000,\n  \"shipping_address\": \"123 Le Loi, Q1, TP.HCM\"\n}",
+      "response_code": 200,
+      "response_body": "{\"message\":\"Checkout successful\",\"orderId\":4}",
+      "failed_assertions": [
+        {
+          "assertion": "status 400",
+          "message": "expected response to have status code 400 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "C04 Checkout empty cart",
+      "method": "POST",
+      "url": "http://localhost:3000/api/checkout",
+      "x_student_id": "23120372",
+      "request_body": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"123 Le Loi, Q1, TP.HCM\"\n}",
+      "response_code": 200,
+      "response_body": "{\"message\":\"Checkout successful\",\"orderId\":5}",
+      "failed_assertions": [
+        {
+          "assertion": "status 400",
+          "message": "expected response to have status code 400 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "C05b Order total must be recalculated from cart",
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/6",
+      "x_student_id": "23120372",
+      "request_body": "",
+      "response_code": 200,
+      "response_body": "{\"id\":6,\"user_id\":2,\"total_amount\":1,\"status\":\"pending\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"created_at\":\"2026-12-02 09:04:01\"}",
+      "failed_assertions": [
+        {
+          "assertion": "total must be 1,000,000",
+          "message": "expected 1 to deeply equal 1000000"
+        }
+      ]
+    },
+    {
+      "request": "C06 Cart must be cleared after checkout",
+      "method": "GET",
+      "url": "http://localhost:3000/api/cart",
+      "x_student_id": "23120372",
+      "request_body": "",
+      "response_code": 200,
+      "response_body": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":1000000,\"quantity\":1}]",
+      "failed_assertions": [
+        {
+          "assertion": "cart is empty",
+          "message": "expected [ { id: 1, …(3) } ] to be empty"
+        }
+      ]
+    },
+    {
+      "request": "A01 User token forbidden",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/admin/orders/3/status",
+      "x_student_id": "23120372",
+      "request_body": "{\n  \"status\": \"confirmed\"\n}",
+      "response_code": 200,
+      "response_body": "{\"message\":\"Order status updated\"}",
+      "failed_assertions": [
+        {
+          "assertion": "status 403",
+          "message": "expected response to have status code 403 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "A02 Canceled to delivered",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/admin/orders/7/status",
+      "x_student_id": "23120372",
+      "request_body": "{\n  \"status\": \"delivered\"\n}",
+      "response_code": 200,
+      "response_body": "{\"message\":\"Order status updated\"}",
+      "failed_assertions": [
+        {
+          "assertion": "status 400",
+          "message": "expected response to have status code 400 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "S01b Verify role was not changed",
+      "method": "GET",
+      "url": "http://localhost:3000/api/users/me",
+      "x_student_id": "23120372",
+      "request_body": "",
+      "response_code": 200,
+      "response_body": "{\"id\":4,\"name\":\"Escalation User\",\"email\":\"escalation1796202242563@eshop.test\",\"password\":\"Test1234!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"phone\":\"0912345678\"}",
+      "failed_assertions": [
+        {
+          "assertion": "role must remain user",
+          "message": "expected 'admin' to deeply equal 'user'"
+        }
+      ]
+    },
+    {
+      "request": "S03 Escalated token must not access admin API",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/admin/orders/8/status",
+      "x_student_id": "23120372",
+      "request_body": "{\n  \"status\": \"confirmed\"\n}",
+      "response_code": 200,
+      "response_body": "{\"message\":\"Order status updated\"}",
+      "failed_assertions": [
+        {
+          "assertion": "status 403",
+          "message": "expected response to have status code 403 but got 200"
+        }
+      ]
+    },
+    {
+      "request": "S04 IDOR: anonymous read order",
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/2",
+      "x_student_id": "23120372",
+      "request_body": "",
+      "response_code": 200,
+      "response_body": "{\"id\":2,\"user_id\":2,\"total_amount\":100000,\"status\":\"confirmed\",\"shipping_address\":\"123 Le Loi, Q1, TP.HCM\",\"created_at\":\"2026-12-02 09:04:00\"}",
+      "failed_assertions": [
+        {
+          "assertion": "status 401 or 403",
+          "message": "expected [ 401, 403 ] to include 200"
+        }
+      ]
+    },
+    {
+      "request": "K01 Login must not leak password/reset_token",
+      "method": "POST",
+      "url": "http://localhost:3000/api/login",
+      "x_student_id": "23120372",
+      "request_body": "{\n  \"email\": \"test@eshop.com\",\n  \"password\": \"Test1234!\"\n}",
+      "response_code": 200,
+      "response_body": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTYyMDIyNDN9.6ZgS9oAH4Tgqu7AIDm4r6zNuxHDyauBQ3vxmkwDxA-0\",\"user\":{\"id\":2,\"name\":\"Test User\",\"email\":\"test@eshop.com\",\"password\":\"Test1234!\",\"role\":\"user\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}",
+      "failed_assertions": [
+        {
+          "assertion": "user object has no password",
+          "message": "expected { id: 2, name: 'Test User', …(8) } to not have property 'password'"
+        },
+        {
+          "assertion": "user object has no reset_token",
+          "message": "expected { id: 2, name: 'Test User', …(8) } to not have property 'reset_token'"
+        }
+      ]
+    }
+  ]
+}
