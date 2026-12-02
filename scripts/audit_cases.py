@@ -78,6 +78,28 @@ COLUMNS = [
 ]
 
 
+RESOLVED_NOTES: dict[str, str] = {
+    "A-LOGIN-010": "Resolved oracle: 401 (spec khong gioi han do dai email; khong khop DB tra 401).",
+    "A-LOGIN-019": "Resolved oracle: 200 neu credentials hop le (bo qua field la), 401 neu sai.",
+    "A-LOGIN-022": "Resolved oracle: 415/400 theo HTTP chuan; SUT thuc te bo qua text/plain -> 500 TypeError khi destructure req.body.",
+    "A-LOGIN-028": "Resolved assertion: token khop /^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+$/, user.role in ['user','admin'], khong co password/reset_token.",
+    "A-LOGIN-035": "Resolved oracle: 200 khi body co credentials hop le (field __unknown bi bo qua).",
+    "B-CHECKOUT-004": "Resolved oracle: 200 (spec khong cam so thap phan; SQLite luu REAL). Can chot voi PM neu chi dung VND nguyen.",
+    "B-CHECKOUT-009": "Resolved oracle: 200 (spec khong quy dinh max total_amount; thuc te tinh tu gio hang se chan neu vuot ton/han muc).",
+    "B-CHECKOUT-018": "Resolved oracle: 200 (spec khong quy dinh max length shipping_address).",
+    "B-CHECKOUT-019": "Resolved assertion: 200 khi tao don; GET /api/orders/:id & Admin UI phai escape HTML (<script>) khong thuc thi XSS.",
+    "B-CHECKOUT-020": "Resolved assertion: 200 va GET /api/orders/:id phai co status='pending', user_id=currentUser.id (bo qua mass assignment).",
+    "B-CHECKOUT-026": "Resolved assertion: sau POST /api/checkout 200, GET /api/cart phai tra [] (da chay o 20_Checkout/C06 -> FAIL, BUG-04).",
+    "B-CHECKOUT-030": "Resolved assertion: gui 2 request dong thoi -> chi tao toi da 1 order, request thu 2 tra 400 (gio da rong).",
+    "B-CHECKOUT-033": "Resolved oracle: 200 (field __unknown bi bo qua; order tao voi status='pending').",
+    "B-CHECKOUT-034": "Resolved oracle: 413 Payload Too Large neu body > 100KB (gioi han mac dinh bodyParser.json), nguoc lai 200/400.",
+    "C-ORDER-031": "Resolved assertion: EXT-A05 — 2 request dong thoi pending->confirmed: 1 request 200, 1 request 400, state cuoi 'confirmed'.",
+    "C-ORDER-033": "Resolved oracle: 415/400 theo HTTP chuan; SUT thuc te tra 500 TypeError khi req.body undefined.",
+    "C-ORDER-034": "Resolved oracle: 200 (field __unknown bi bo qua; status cap nhat thanh 'confirmed').",
+    "C-ORDER-035": "Resolved oracle: 413 Payload Too Large neu body > 100KB (bodyParser.json limit), nguoc lai 400/200.",
+}
+
+
 def main() -> None:
     for path in FILES:
         with path.open(encoding="utf-8-sig", newline="") as fh:
@@ -89,6 +111,11 @@ def main() -> None:
             )
             row["AuditLabel"] = label
             row["AuditReason"] = reason
+            if row["TC_ID"] in RESOLVED_NOTES:
+                existing = (row.get("Notes") or "").strip()
+                resolved = RESOLVED_NOTES[row["TC_ID"]]
+                if resolved not in existing:
+                    row["Notes"] = f"{existing} | {resolved}".strip(" |")
         with path.open("w", newline="", encoding="utf-8-sig") as fh:
             writer = csv.DictWriter(fh, fieldnames=COLUMNS)
             writer.writeheader()
