@@ -34,7 +34,7 @@ checkout repo
   - Run URL: https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46848898532
   - Run ID: `46848898532`
   - Commit: `e8f5e7d`
-  - Screenshot: `evidence/screenshots/ci-green.png` (sinh viên chụp)
+  - Screenshot: `evidence/screenshots/ci-green.jpg`
   - Artifact: `newman-reports-46848898532`
 
 ### Run B — Intentional failing (red)
@@ -47,11 +47,14 @@ Có hai cách tạo red run:
 
 - Kỳ vọng: job đỏ tại bước `Run full API suite (strict)`;
   10 request fail tương ứng 10 bug.
+- Kết quả thực tế: **failure** tại bước `Run full API suite (strict)`.
 - Ghi lại:
-  - Run URL: `<điền sau khi push branch ci-red-demo>`
-  - Commit: `<điền short SHA>`
-  - Screenshot: `evidence/screenshots/ci-red.png`
-  - Log đoạn fail: dán 11 assertion fail.
+  - Run URL: https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46849139078
+  - Run ID: `46849139078`
+  - Commit: `8ab99af`
+  - Screenshot: `evidence/screenshots/ci-red.jpg`
+  - Artifact: `red-run-evidence-46849139078`
+  - Log đoạn fail: 11 assertion fail (xem `reports/newman-failures.md`).
 
 ## 3. Vì sao không để full suite chặn mọi push
 

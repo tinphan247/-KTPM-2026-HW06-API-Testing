@@ -166,9 +166,11 @@ Green run thực tế:
 https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46848898532
 (`success`, commit `e8f5e7d`).
 
-Red run: workflow `.github/workflows/ci-red-demo.yml` trên branch `ci-red-demo`
-(chạy full suite strict, không `continue-on-error`). Link + screenshot:
-`reports/ci-report.md`.
+Red run: https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing/actions/runs/46849139078
+(`failure`, branch `ci-red-demo`, workflow `ci-red-demo.yml`, commit `8ab99af`).
+
+Screenshot: `evidence/screenshots/ci-green.jpg`, `ci-red.jpg`,
+`newman-gate.jpg`, `newman-full.jpg`. Chi tiết: `reports/ci-report.md`.
 
 ---
 

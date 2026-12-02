@@ -6,7 +6,7 @@
 **Base URL:** `http://localhost:3000` (local)  
 **Repo:** https://github.com/tinphan247/-KTPM-2026-HW06-API-Testing.git
 
-> Trạng thái: **đã chạy local, đã xác minh 10 bug**. Còn lại: push GitHub, 2 CI run, screenshot, PDF.
+> Trạng thái: **đã push, CI xanh/đỏ, có screenshot, PDF**. Còn lại: GitHub Issues thật, sơ đồ Agent Skill tự vẽ, screenshot Postman UI.
 
 ---
 
@@ -166,19 +166,19 @@ Workflow: [`.github/workflows/api-tests.yml`](.github/workflows/api-tests.yml)
 
 | No. | Criteria | Grade | Self-Assessed |
 |---|---|---:|---:|
-| 1 | API 1 — full pipeline | 30 | 26 |
-| 2 | API 2 — full pipeline | 30 | 26 |
-| 3 | API 3 — full pipeline | 30 | 26 |
-| 4 | Agent Skill | 10 | 8 |
-| **Total** | | **100** | **86** |
+| 1 | API 1 — full pipeline | 30 | 27 |
+| 2 | API 2 — full pipeline | 30 | 27 |
+| 3 | API 3 — full pipeline | 30 | 27 |
+| 4 | Agent Skill | 10 | 7 |
+| **Total** | | **100** | **88** |
 
 **Lý do trừ điểm (tự đánh giá):**
 
-- Chưa push/CI link + screenshot thật (đang để placeholder).
-- Bug issue GitHub chưa tạo, mới có draft.
+- Bug issue GitHub chưa tạo, mới có draft (10 issue).
 - Agent Skill diagram chưa vẽ tay.
-- PDF chưa export.
+- Chưa có screenshot Postman UI / terminal; mới có Newman HTML + CI.
 - 18 case AI ở trạng thái INCOMPLETE, chưa hoàn thiện oracle.
+- Concurrency (EXT-A05) chưa có script tự động.
 
 ---
 

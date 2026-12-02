@@ -96,14 +96,14 @@ python scripts/build_header_evidence.py
 
 ## 6. Screenshot cần chụp khi nộp
 
-Sinh viên chụp và lưu vào `evidence/screenshots/`:
+Đã lưu trong `evidence/screenshots/`:
 
+- [x] Newman HTML report gate — `newman-gate.jpg` (6 request, 0 failed).
+- [x] Newman HTML report full — `newman-full.jpg` (33 request, 11 failed).
+- [x] GitHub Actions run xanh — `ci-green.jpg`.
+- [x] GitHub Actions run đỏ có chủ đích — `ci-red.jpg`.
 - [ ] Postman collection mở trong app, thấy header `X-Student-Id`.
-- [ ] Terminal gate run — bảng all-pass.
-- [ ] Terminal full run — danh sách fail.
-- [ ] Newman HTML report (gate + full).
-- [ ] GitHub Actions run xanh (xem `reports/ci-report.md`).
-- [ ] GitHub Actions run đỏ có chủ đích.
+- [ ] Terminal gate/full run.
 
 ## 7. Probe bổ sung (ngoài Newman)
 
