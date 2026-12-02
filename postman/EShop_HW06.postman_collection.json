@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "EShop_HW06",
-    "description": "HW06 API Testing - EShop. Baseline collection: collection-level X-Student-Id, 00_Gate for CI, and folders for Login/Checkout/Admin Order Status/Security Chains/Known Bugs. Expand to 35+ cases per API during the Generate/Audit/Extend phases.",
+    "description": "HW06 API Testing Suite for EShop (Student 23120372 — Phan Trung Tin).\nCovers 3 APIs across different pools:\n- Pool A: POST /api/login (FR-02, SEC-01/02/05)\n- Pool B: POST /api/checkout (FR-08, SEC-02/05)\n- Pool C: PUT /api/admin/orders/:id/status (FR-18/FR-10, SEC-03)\n\nEvery request automatically receives `X-Student-Id: {{studentId}}` via collection pre-request script.\nRun `00_Gate` for the all-pass smoke/contract gate, or run the full collection to reproduce the 10 verified bugs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -90,7 +90,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "00_Gate — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -107,6 +108,94 @@
                   "pm.collectionVariables.set(\"adminToken\", body.token);"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK - Admin Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/login"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login successful\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIn0.signature\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Admin\",\n    \"email\": \"admin@eshop.com\",\n    \"role\": \"admin\"\n  }\n}"
+            },
+            {
+              "name": "401 Unauthorized - Wrong Password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/login"
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Invalid email or password\"\n}"
             }
           ]
         },
@@ -138,7 +227,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "00_Gate — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -156,6 +246,94 @@
                 ]
               }
             }
+          ],
+          "response": [
+            {
+              "name": "200 OK - User Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/login"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Login successful\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIifQ.signature\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Test User\",\n    \"email\": \"test@eshop.com\",\n    \"role\": \"user\"\n  }\n}"
+            },
+            {
+              "name": "403 Forbidden - Account Locked",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/login"
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Tài khoản đã bị khóa. Vui lòng thử lại sau.\"\n}"
+            }
           ]
         },
         {
@@ -172,7 +350,8 @@
                 "api",
                 "products"
               ]
-            }
+            },
+            "description": "00_Gate — GET {{baseUrl}}/api/products"
           },
           "event": [
             {
@@ -219,7 +398,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "00_Gate — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -233,6 +413,149 @@
                   "pm.collectionVariables.set(\"gateOrderId\", body.orderId);"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK - Order Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"123 Le Loi, Q1, TP.HCM\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/checkout"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Checkout successful\",\n  \"orderId\": 1\n}"
+            },
+            {
+              "name": "400 Bad Request - Empty Cart or Invalid Amount",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"123 Le Loi, Q1, TP.HCM\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/checkout"
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Invalid total_amount or empty cart\"\n}"
+            },
+            {
+              "name": "401 Unauthorized - Missing Token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"123 Le Loi, Q1, TP.HCM\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — POST {{baseUrl}}/api/checkout"
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Access denied. No token provided.\"\n}"
             }
           ]
         },
@@ -271,7 +594,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "00_Gate — PUT {{baseUrl}}/api/admin/orders/{{gateOrderId}}/status"
           },
           "event": [
             {
@@ -283,6 +607,158 @@
                   "pm.test(\"message returned\", () => pm.expect(pm.response.json().message).to.be.a(\"string\"));"
                 ]
               }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK - Status Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{gateOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{gateOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — PUT {{baseUrl}}/api/admin/orders/{{gateOrderId}}/status"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Order status updated\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Invalid State Transition",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{gateOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{gateOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — PUT {{baseUrl}}/api/admin/orders/{{gateOrderId}}/status"
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Invalid state transition from canceled to delivered\"\n}"
+            },
+            {
+              "name": "403 Forbidden - Non-Admin Role",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{gateOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{gateOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "00_Gate — PUT {{baseUrl}}/api/admin/orders/{{gateOrderId}}/status"
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Admin access required\"\n}"
             }
           ]
         },
@@ -301,7 +777,8 @@
                 "orders",
                 "{{gateOrderId}}"
               ]
-            }
+            },
+            "description": "00_Gate — GET {{baseUrl}}/api/orders/{{gateOrderId}}"
           },
           "event": [
             {
@@ -316,7 +793,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Smoke/contract gate (6 requests, 14 assertions). Must pass 100% in CI and local runs."
     },
     {
       "name": "10_Login",
@@ -349,7 +827,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "10_Login — POST {{baseUrl}}/api/register"
           },
           "event": [
             {
@@ -392,7 +871,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "10_Login — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -437,7 +917,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "10_Login — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -480,7 +961,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "10_Login — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -525,7 +1007,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "10_Login — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -568,7 +1051,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "10_Login — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -582,7 +1066,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Pool A: POST /api/login functional, validation, and lockout counter reset tests."
     },
     {
       "name": "20_Checkout",
@@ -615,7 +1100,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "20_Checkout — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -661,7 +1147,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "20_Checkout — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -710,7 +1197,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "20_Checkout — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -756,7 +1244,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "20_Checkout — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -802,7 +1291,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "20_Checkout — POST {{baseUrl}}/api/cart"
           },
           "event": [
             {
@@ -848,7 +1338,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "20_Checkout — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -878,7 +1369,8 @@
                 "orders",
                 "{{tamperedOrderId}}"
               ]
-            }
+            },
+            "description": "20_Checkout — GET {{baseUrl}}/api/orders/{{tamperedOrderId}}"
           },
           "event": [
             {
@@ -912,7 +1404,8 @@
                 "api",
                 "cart"
               ]
-            }
+            },
+            "description": "20_Checkout — GET {{baseUrl}}/api/cart"
           },
           "event": [
             {
@@ -927,7 +1420,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Pool B: POST /api/checkout auth, boundary, negative/empty cart, price tampering, and cart clearing."
     },
     {
       "name": "30_Admin_Order_Status",
@@ -964,7 +1458,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "30_Admin_Order_Status — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -1014,7 +1509,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "30_Admin_Order_Status — PUT {{baseUrl}}/api/admin/orders/{{canceledOrderId}}/status"
           },
           "event": [
             {
@@ -1063,7 +1559,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "30_Admin_Order_Status — PUT {{baseUrl}}/api/admin/orders/{{checkoutOrderId}}/status"
           },
           "event": [
             {
@@ -1112,7 +1609,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "30_Admin_Order_Status — PUT {{baseUrl}}/api/admin/orders/{{canceledOrderId}}/status"
           },
           "event": [
             {
@@ -1126,7 +1624,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Pool C: PUT /api/admin/orders/:id/status RBAC, state machine transitions, and auth checks."
     },
     {
       "name": "40_Security_Chains",
@@ -1159,7 +1658,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "40_Security_Chains — POST {{baseUrl}}/api/register"
           },
           "event": [
             {
@@ -1202,7 +1702,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "40_Security_Chains — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -1249,7 +1750,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "40_Security_Chains — POST {{baseUrl}}/api/checkout"
           },
           "event": [
             {
@@ -1297,7 +1799,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "40_Security_Chains — PUT {{baseUrl}}/api/users/me"
           },
           "event": [
             {
@@ -1333,7 +1836,8 @@
                 "users",
                 "me"
               ]
-            }
+            },
+            "description": "40_Security_Chains — GET {{baseUrl}}/api/users/me"
           },
           "event": [
             {
@@ -1376,7 +1880,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "40_Security_Chains — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -1426,7 +1931,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "40_Security_Chains — PUT {{baseUrl}}/api/admin/orders/{{escalationOrderId}}/status"
           },
           "event": [
             {
@@ -1455,7 +1961,8 @@
                 "orders",
                 "{{gateOrderId}}"
               ]
-            }
+            },
+            "description": "40_Security_Chains — GET {{baseUrl}}/api/orders/{{gateOrderId}}"
           },
           "event": [
             {
@@ -1469,7 +1976,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Cross-endpoint security chains: role escalation via PUT /api/users/me and IDOR on GET /api/orders/:id."
     },
     {
       "name": "50_Known_Bugs",
@@ -1502,7 +2010,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "50_Known_Bugs — POST {{baseUrl}}/api/login"
           },
           "event": [
             {
@@ -1519,7 +2028,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Dedicated regression checks for known security/spec bugs (e.g. K01 password/reset_token leak)."
     }
   ]
 }
