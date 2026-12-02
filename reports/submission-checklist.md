@@ -1,0 +1,53 @@
+# Submission checklist — HW06
+
+**Sinh viên:** 23120372 — Phan Trung Tín  
+**Cập nhật:** 2026-12-02  
+**Self-assessed grade:** 88 → `23120372_HW06_AI_API_088.zip`
+
+## Đã hoàn thành
+
+| Hạng mục | Trạng thái | Bằng chứng |
+|---|---|---|
+| 3 API khác Pool (A/B/C) | ✅ | `reports/api-selection.md` |
+| ≥35 case/API (105 tổng) | ✅ | `agent-skill/out/*/testcases.csv` |
+| Audit VALID/INVALID/INCOMPLETE | ✅ | `testcases/HW06_TestCases.xlsx` sheet TestCases |
+| ≥5 extension/API (15 tổng) | ✅ | `testcases/extensions.md`, sheet Extensions |
+| Postman collection + environment | ✅ | `postman/EShop_HW06.postman_collection.json` |
+| Data-driven run | ✅ | `newman/newman-data-driven-login.json` |
+| Newman gate all-pass | ✅ | `newman/newman-gate.html` |
+| Newman full (known bugs) | ✅ | `newman/newman-full.html` |
+| `X-Student-Id` mọi request | ✅ | `evidence/requests-with-headers.md` (33/33) |
+| Hostname localhost/127.0.0.1 | ✅ | cùng file, 33/33 |
+| Bug report 10 bug | ✅ | `reports/Bug_Report.md` |
+| Issue draft 10 bug | ✅ | `reports/github-issues.md` |
+| CI green run | ✅ | run `46849132731`, `evidence/screenshots/ci-green.jpg` |
+| CI red run | ✅ | run `46849139078`, `evidence/screenshots/ci-red.jpg` |
+| Agent Skill OpenCode/Claude | ✅ | `agent-skill/SKILL.md`, `generator.py` |
+| AI audit + raw logs | ✅ | `ai-audit/` |
+| AI critique 200–300 từ | ✅ | `reports/ai-critique.md` (252 từ) |
+| Report Markdown + PDF | ✅ | `reports/HW06_Report.md`, `.pdf` |
+| Excel test cases | ✅ | `testcases/HW06_TestCases.xlsx` |
+| README self-assessment | ✅ | `README.md` mục 7 |
+| Git commit log | ✅ | `reports/git-log.txt` |
+| Zip đúng tên | ✅ | `dist/23120372_HW06_AI_API_088.zip` |
+
+## Còn lại (sinh viên tự làm)
+
+| Hạng mục | Ghi chú |
+|---|---|
+| Tạo 10 GitHub Issue thật | Copy từ `reports/github-issues.md`; dán link vào sheet Bugs |
+| Sơ đồ Agent Skill tự vẽ | Theo `agent-skill/diagrams/README.md`; điền `agent-skill-attestation.md` |
+| Screenshot Postman UI | Mở collection, chụp header `X-Student-Id` |
+| Screenshot terminal gate/full | Có thể dùng lại Newman HTML nếu giảng viên chấp nhận |
+| Hoàn thiện 18 case INCOMPLETE | Chốt oracle với spec/giảng viên |
+| Script concurrency EXT-A05 | Tùy chọn, không bắt buộc |
+
+## Lưu ý khi nộp
+
+- Zip đã loại `eshop-sut/`, `node_modules/`, `.git/`, DB, log.
+- Đổi tên zip nếu self-assessment thay đổi:
+  `python scripts/package_submission.py --grade <3 số>`.
+- PDF tạo lại sau khi sửa report:
+  `python scripts/build_pdf.py`.
+- Excel tạo lại sau khi sửa CSV:
+  `python scripts/audit_cases.py && python scripts/build_excel.py`.
